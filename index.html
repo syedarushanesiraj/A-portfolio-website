@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>This is your personal description. Add skills & education.</p>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="projects">
+        {% for p in projects %}
+            <div class="card">
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.description }}</p>
+                <a href="{{ p.link }}" target="_blank">View</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form action="/contact" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="message" rows="5" placeholder="Message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+{% endblock %}
